@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "qa-ai-server": {
+      "command": "node",
+      "args": ["mcp-server.js"]
+    }
+  }
+}

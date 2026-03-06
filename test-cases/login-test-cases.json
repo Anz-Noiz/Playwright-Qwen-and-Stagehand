@@ -1,0 +1,1091 @@
+{
+  "testSuite": {
+    "name": "Login Page - Comprehensive QA Test Cases",
+    "application": "NutriApp",
+    "url": "http://localhost:3000/login",
+    "generatedDate": "2026-03-05",
+    "totalTestCases": 32,
+    "testCases": [
+      {
+        "id": "TC_LOGIN_001",
+        "title": "Successful login with valid email and password",
+        "category": "Positive",
+        "priority": "CRITICAL",
+        "preconditions": [
+          "User is on the login page",
+          "Valid credentials are available (test@nutriapp.com / nutriapp123)",
+          "User account is active"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Verify login page is fully loaded"
+          },
+          {
+            "step": 3,
+            "action": "Enter email: test@nutriapp.com in the email field"
+          },
+          {
+            "step": 4,
+            "action": "Enter password: nutriapp123 in the password field"
+          },
+          {
+            "step": 5,
+            "action": "Click the 'Login' or 'Submit' button"
+          }
+        ],
+        "expectedResult": [
+          "Login request is processed successfully",
+          "User is redirected to the dashboard or home page",
+          "User session/token is created",
+          "No error messages are displayed",
+          "User data is loaded in the application"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_002",
+        "title": "Login page loads with all required elements",
+        "category": "UI & Functionality",
+        "priority": "CRITICAL",
+        "preconditions": [
+          "User has access to the application",
+          "Browser can reach the login URL"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Verify page load completion"
+          },
+          {
+            "step": 3,
+            "action": "Check for presence of all required UI elements"
+          }
+        ],
+        "expectedResult": [
+          "Page loads without errors",
+          "Email input field is visible and clickable",
+          "Password input field is visible and clickable",
+          "Login/Submit button is visible and clickable",
+          "Page title is relevant (e.g., 'Login' or 'Sign In')",
+          "Form labels are clear and visible"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_003",
+        "title": "Login fails with invalid email",
+        "category": "Negative",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page",
+          "Invalid email credentials are available"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: invalid@example.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Login fails",
+          "Error message is displayed: 'Invalid email or password' or 'User not found'",
+          "User remains on the login page",
+          "Password field is cleared for security",
+          "Token is not created"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_004",
+        "title": "Login fails with invalid password",
+        "category": "Negative",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page",
+          "Valid email with incorrect password"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: wrongpassword123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Login fails",
+          "Error message is displayed: 'Invalid email or password' or 'Authentication failed'",
+          "User remains on the login page",
+          "Password field is cleared",
+          "No token is created"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_005",
+        "title": "Login fails with empty email field",
+        "category": "Field Validation",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Leave email field empty"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Error message is displayed (client-side validation): 'Email is required' or equivalent",
+          "Login request is not sent to the server",
+          "User remains on the login page"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_006",
+        "title": "Login fails with empty password field",
+        "category": "Field Validation",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Leave password field empty"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Error message is displayed (client-side validation): 'Password is required' or equivalent",
+          "Login request is not sent to the server",
+          "User remains on the login page"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_007",
+        "title": "Login fails with both email and password empty",
+        "category": "Field Validation",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Leave both email and password fields empty"
+          },
+          {
+            "step": 3,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Both validation error messages are displayed",
+          "Login request is not sent to the server",
+          "User remains on the login page"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_008",
+        "title": "Validate email format - invalid email without @",
+        "category": "Boundary & Validation",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: testnutriapp.com (missing @)"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Client-side validation error is triggered",
+          "Error message displayed: 'Invalid email format' or 'Please enter a valid email'",
+          "Login request is not sent to the server"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_009",
+        "title": "Validate email format - email without domain",
+        "category": "Boundary & Validation",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Client-side validation error is triggered",
+          "Error message: 'Invalid email format' or 'Please complete the email'",
+          "Login request is not sent to the server"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_010",
+        "title": "Validate email format - special characters",
+        "category": "Boundary & Validation",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test<>@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Client-side validation error or server rejects the request",
+          "Error message or no login occurs",
+          "User remains on login page"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_011",
+        "title": "Password field masks input",
+        "category": "Security & UI",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Click on the password input field"
+          },
+          {
+            "step": 3,
+            "action": "Type characters in the password field"
+          },
+          {
+            "step": 4,
+            "action": "Observe the displayed characters"
+          }
+        ],
+        "expectedResult": [
+          "Password characters are masked/hidden (displayed as dots or asterisks)",
+          "Input is not visible in plain text",
+          "Input can be pasted without showing content"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_012",
+        "title": "Show/Hide password toggle (if available)",
+        "category": "UI Feature",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page",
+          "Show/Hide password toggle button exists"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 3,
+            "action": "Click the Show/Hide password toggle button"
+          },
+          {
+            "step": 4,
+            "action": "Verify password visibility"
+          },
+          {
+            "step": 5,
+            "action": "Click toggle again to hide password"
+          }
+        ],
+        "expectedResult": [
+          "Password is revealed in plain text when toggled to 'Show'",
+          "Password is masked when toggled to 'Hide'",
+          "Toggle works consistently"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_013",
+        "title": "Password minimum length validation",
+        "category": "Boundary & Validation",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "Minimum password length requirement exists"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: 123 (assume min is 6 characters)"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Login is rejected",
+          "Error message is displayed: 'Password must be at least X characters' or rejected by server",
+          "User remains on the login page"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_014",
+        "title": "Email field accepts long input",
+        "category": "Boundary",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter a very long email: verylongemailaddressthatexceedsreasonablelength@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Email field accepts the input or truncates appropriately",
+          "No JavaScript errors occur",
+          "Login request fails gracefully with proper error message"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_015",
+        "title": "Email field is case-insensitive",
+        "category": "Functional",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "Valid email exists in lowercase"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: TEST@NUTRIAPP.COM (uppercase)"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Login succeeds if the account is registered as test@nutriapp.com",
+          "System treats email as case-insensitive",
+          "User is redirected to dashboard"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_016",
+        "title": "Login button is disabled during processing",
+        "category": "UI & UX",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "Valid credentials are available"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          },
+          {
+            "step": 5,
+            "action": "Immediately observe the button state during login processing"
+          }
+        ],
+        "expectedResult": [
+          "Login button becomes disabled (grayed out)",
+          "Loading spinner or message appears (if applicable)",
+          "User cannot click the button multiple times",
+          "Button re-enables after login success or failure"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_017",
+        "title": "Form submission on Enter key press",
+        "category": "UI & Functionality",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "Valid credentials are available"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Press Enter key while focus is on password field"
+          }
+        ],
+        "expectedResult": [
+          "Form is submitted without clicking the LogIn button",
+          "Login process proceeds normally",
+          "User is redirected to dashboard on success"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_018",
+        "title": "Forgot password link (if available)",
+        "category": "Feature",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page",
+          "Forgot password link is visible"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Locate the Forgot Password link"
+          },
+          {
+            "step": 3,
+            "action": "Click on the Forgot Password link"
+          }
+        ],
+        "expectedResult": [
+          "User is navigated to password reset page",
+          "URL changes to password recovery page",
+          "Password reset form is displayed"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_019",
+        "title": "Sign up link (if available)",
+        "category": "Feature",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page",
+          "Sign up link is visible"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Locate the Sign Up link"
+          },
+          {
+            "step": 3,
+            "action": "Click on the Sign Up link"
+          }
+        ],
+        "expectedResult": [
+          "User is navigated to registration/sign-up page",
+          "URL changes to sign-up page",
+          "Registration form is displayed"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_020",
+        "title": "Session token is created after successful login",
+        "category": "Security & Backend",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page",
+          "Valid credentials are available"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Open Developer Tools (F12) and navigate to Application/Storage tab"
+          },
+          {
+            "step": 3,
+            "action": "Check Cookies and Local Storage before login"
+          },
+          {
+            "step": 4,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 5,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 6,
+            "action": "Click the Login button"
+          },
+          {
+            "step": 7,
+            "action": "Check Cookies/Local Storage after successful login"
+          }
+        ],
+        "expectedResult": [
+          "Authentication token (JWT or session cookie) is created",
+          "Token is stored in localStorage, sessionStorage, or secure cookie",
+          "Token contains user information or session ID",
+          "Token is sent with subsequent API requests"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_021",
+        "title": "Session token is cleared after logout",
+        "category": "Security & Backend",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is logged in",
+          "User is on the dashboard or authenticated page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Ensure user is logged in and on dashboard"
+          },
+          {
+            "step": 2,
+            "action": "Open Developer Tools and check Cookies/Local Storage"
+          },
+          {
+            "step": 3,
+            "action": "Note the presence of authentication token"
+          },
+          {
+            "step": 4,
+            "action": "Click the Logout button"
+          },
+          {
+            "step": 5,
+            "action": "Check Cookies/Local Storage after logout"
+          }
+        ],
+        "expectedResult": [
+          "Authentication token is removed from storage",
+          "User is redirected to login page",
+          "User cannot access authenticated pages without re-login"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_022",
+        "title": "SQL injection attempt in email field",
+        "category": "Security",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: ' OR '1'='1' --"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: anything"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "SQL injection is prevented",
+          "Login fails",
+          "Error message is displayed: 'Invalid credentials' or similar",
+          "No unexpected data is leaked"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_023",
+        "title": "XSS attempt in email field",
+        "category": "Security",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: <script>alert('XSS')</script>@test.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "XSS attack is prevented",
+          "Malicious script is not executed",
+          "Input is sanitized or rejected",
+          "No alert box or unwanted behavior appears"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_024",
+        "title": "Brute force protection - multiple failed attempts",
+        "category": "Security",
+        "priority": "HIGH",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Attempt login with wrong password 5 times consecutively"
+          },
+          {
+            "step": 3,
+            "action": "Try to login again with the correct password"
+          }
+        ],
+        "expectedResult": [
+          "Account is temporarily locked or account lock warning is shown after multiple failed attempts",
+          "User sees a message like 'Too many login attempts. Try again later' or 'Account locked'",
+          "Legitimate login is prevented after threshold",
+          "Lock timeout is reasonable (e.g., 15-30 minutes)"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_025",
+        "title": "HTTPS enforcement",
+        "category": "Security",
+        "priority": "HIGH",
+        "preconditions": [
+          "Login page URL scheme is accessible"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Check the login page URL"
+          },
+          {
+            "step": 2,
+            "action": "Verify the protocol used (HTTP vs HTTPS)"
+          },
+          {
+            "step": 3,
+            "action": "Check Browser console for security warnings"
+          }
+        ],
+        "expectedResult": [
+          "Login page is served over HTTPS (in production)",
+          "No mixed content warnings appear",
+          "Sensitive data is transmitted securely"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_026",
+        "title": "Response to inactive or disabled account",
+        "category": "Error Handling",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "An inactive account exists (if applicable)"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email of disabled account"
+          },
+          {
+            "step": 3,
+            "action": "Enter correct password"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Login is rejected",
+          "Appropriate error message is displayed: 'Account is disabled' or 'Account is inactive'",
+          "User is not granted access"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_027",
+        "title": "Placeholder text in input fields",
+        "category": "UI",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Check email input field for placeholder text"
+          },
+          {
+            "step": 3,
+            "action": "Check password input field for placeholder text"
+          }
+        ],
+        "expectedResult": [
+          "Email field has clear placeholder text (e.g., 'Enter your email' or 'Email address')",
+          "Password field has clear placeholder text (e.g., 'Enter your password' or 'Password')",
+          "Placeholder text disappears when user starts typing"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_028",
+        "title": "Remember me functionality (if available)",
+        "category": "Feature",
+        "priority": "LOW",
+        "preconditions": [
+          "User is on the login page",
+          "Remember Me checkbox is available"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Check the 'Remember Me' checkbox"
+          },
+          {
+            "step": 3,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 4,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 5,
+            "action": "Click the Login button"
+          },
+          {
+            "step": 6,
+            "action": "Log out"
+          },
+          {
+            "step": 7,
+            "action": "Return to login page"
+          }
+        ],
+        "expectedResult": [
+          "If 'Remember Me' is checked, email field is pre-populated on return to login page",
+          "Password field remains empty for security",
+          "Checkbox state is persistent across page reload"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_029",
+        "title": "Page responsiveness on mobile devices",
+        "category": "UI & Responsiveness",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on a mobile browser or browser is in mobile view"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Open Developer Tools and enable responsive/mobile view"
+          },
+          {
+            "step": 2,
+            "action": "Set viewport to mobile size (e.g., iPhone 12: 390x844)"
+          },
+          {
+            "step": 3,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 4,
+            "action": "Check layout and visibility of all elements"
+          },
+          {
+            "step": 5,
+            "action": "Try to enter email and password on mobile view"
+          }
+        ],
+        "expectedResult": [
+          "Form elements are properly responsive",
+          "All input fields are accessible and usable",
+          "Login button is easily clickable",
+          "Input fields are appropriately sized for mobile",
+          "No horizontal scrolling is required",
+          "Keyboard appearance doesn't break layout"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_030",
+        "title": "Whitespace handling in email and password",
+        "category": "Boundary & Validation",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Enter email with leading/trailing spaces: ' test@nutriapp.com '"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          }
+        ],
+        "expectedResult": [
+          "Whitespace is trimmed automatically",
+          "Login succeeds (if credentials are correct after trimming)",
+          "No validation error due to whitespace"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_031",
+        "title": "Network error handling during login",
+        "category": "Error Handling",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page",
+          "Network connection can be simulated or disabled"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Open Developer Tools and enable offline mode or throttle network"
+          },
+          {
+            "step": 2,
+            "action": "Enter email: test@nutriapp.com"
+          },
+          {
+            "step": 3,
+            "action": "Enter password: nutriapp123"
+          },
+          {
+            "step": 4,
+            "action": "Click the Login button"
+          },
+          {
+            "step": 5,
+            "action": "Observe error handling"
+          }
+        ],
+        "expectedResult": [
+          "User-friendly error message is displayed: 'Unable to connect' or 'Network error'",
+          "User is not redirected",
+          "User can retry login",
+          "No sensitive data is exposed in error message"
+        ]
+      },
+      {
+        "id": "TC_LOGIN_032",
+        "title": "Login page accessibility - keyboard navigation",
+        "category": "Accessibility",
+        "priority": "MEDIUM",
+        "preconditions": [
+          "User is on the login page"
+        ],
+        "testSteps": [
+          {
+            "step": 1,
+            "action": "Navigate to http://localhost:3000/login"
+          },
+          {
+            "step": 2,
+            "action": "Use Tab key to navigate between form elements"
+          },
+          {
+            "step": 3,
+            "action": "Check focus indicators on each element"
+          },
+          {
+            "step": 4,
+            "action": "Tab to the Login button and press Enter"
+          }
+        ],
+        "expectedResult": [
+          "Focus is visible on each interactive element",
+          "Tab order is logical (email -> password -> button)",
+          "Form can be submitted using keyboard only",
+          "All elements have proper ARIA labels (if applicable)"
+        ]
+      }
+    ]
+  }
+}

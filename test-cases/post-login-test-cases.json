@@ -1,0 +1,255 @@
+{
+  "testSuite": {
+    "name": "Post-Login Functionality - NutriApp",
+    "application": "NutriApp",
+    "baseURL": "http://localhost:3000",
+    "generatedDate": "2026-03-05",
+    "testCases": [
+      {
+        "id": "TC_DASH_001",
+        "title": "Dashboard loads with key widgets",
+        "category": "Dashboard Tests",
+        "preconditions": [
+          "User is logged in"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Navigate to the dashboard page" },
+          { "step": 2, "action": "Observe all visible widgets, charts, or summary panels" }
+        ],
+        "expectedResult": [
+          "Page displays at least one welcome message or user name",
+          "Widgets (e.g., recent activity, statistics) are visible and populated",
+          "No console errors appear"
+        ]
+      },
+      {
+        "id": "TC_NAV_001",
+        "title": "Primary navigation menu items open respective pages",
+        "category": "Navigation Tests",
+        "preconditions": [
+          "User is logged in"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Click each item in the navigation bar sequentially" },
+          { "step": 2, "action": "Verify the URL and page header changes accordingly" }
+        ],
+        "expectedResult": [
+          "Each click lands on the correct section without errors",
+          "Back and forward browser buttons work with the navigation"
+        ]
+      },
+      {
+        "id": "TC_USER_001",
+        "title": "User management list displays users",
+        "category": "User Management Tests",
+        "preconditions": [
+          "User is logged in and has permission to manage users"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Navigate to the Users or Accounts page" },
+          { "step": 2, "action": "Observe the users table or list" }
+        ],
+        "expectedResult": [
+          "Table shows at least one user row",
+          "Columns include name, email, role, actions"
+        ]
+      },
+      {
+        "id": "TC_USER_002",
+        "title": "Create new user form validation and submission",
+        "category": "User Management Tests",
+        "preconditions": [
+          "User is on the User Management page"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Click 'Add User' or similar button" },
+          { "step": 2, "action": "Fill out required fields with valid data" },
+          { "step": 3, "action": "Submit the form" }
+        ],
+        "expectedResult": [
+          "New user is added to the list",
+          "Success message is displayed",
+          "Form fields clear after submission"
+        ]
+      },
+      {
+        "id": "TC_USER_003",
+        "title": "Edit existing user details",
+        "category": "User Management Tests",
+        "preconditions": [
+          "At least one user exists in the list"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Click edit on the first user row" },
+          { "step": 2, "action": "Change a field (e.g. role or name)" },
+          { "step": 3, "action": "Save the changes" }
+        ],
+        "expectedResult": [
+          "Update is reflected in the table",
+          "Success notification is shown"
+        ]
+      },
+      {
+        "id": "TC_USER_004",
+        "title": "Delete a user and confirm removal",
+        "category": "User Management Tests",
+        "preconditions": [
+          "At least one user exists that can be removed"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Click delete on a user row" },
+          { "step": 2, "action": "Confirm deletion in the dialog" }
+        ],
+        "expectedResult": [
+          "User disappears from the list",
+          "Appropriate confirmation message is shown"
+        ]
+      },
+      {
+        "id": "TC_SEARCH_001",
+        "title": "Search/filter functionality in tables",
+        "category": "Form & Filter Tests",
+        "preconditions": [
+          "User is on a page with a searchable table"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Enter a query into the search or filter input" },
+          { "step": 2, "action": "Watch the table update" }
+        ],
+        "expectedResult": [
+          "Rows matching the query remain visible",
+          "Non-matching rows are hidden"
+        ]
+      },
+      {
+        "id": "TC_FORM_001",
+        "title": "Generic form field validation for required inputs",
+        "category": "Form Validation Tests",
+        "preconditions": [
+          "User has opened any form within the application"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Leave required fields empty" },
+          { "step": 2, "action": "Attempt to submit the form" }
+        ],
+        "expectedResult": [
+          "Each empty field shows a validation error",
+          "Form is not submitted"
+        ]
+      },
+      {
+        "id": "TC_FORM_002",
+        "title": "Form accepts maximum length input without crashing",
+        "category": "Form Validation Tests",
+        "preconditions": [
+          "User is on a data entry form"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Enter extremely long string into a text field" },
+          { "step": 2, "action": "Submit the form" }
+        ],
+        "expectedResult": [
+          "Application either truncates or shows error gracefully",
+          "No unhandled exceptions occur"
+        ]
+      },
+      {
+        "id": "TC_MODAL_001",
+        "title": "Open and close modals without submitting",
+        "category": "Modal Dialog Tests",
+        "preconditions": [
+          "Modal-opening control is available"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Click the button/link that opens a modal" },
+          { "step": 2, "action": "Close the modal using the close icon or cancel button" }
+        ],
+        "expectedResult": [
+          "Modal appears and then disappears cleanly",
+          "Underlying page remains functional"
+        ]
+      },
+      {
+        "id": "TC_SETTINGS_001",
+        "title": "View and update user profile settings",
+        "category": "Settings Tests",
+        "preconditions": [
+          "User is logged in"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Navigate to profile or settings page" },
+          { "step": 2, "action": "Modify a profile field (e.g., phone number)" },
+          { "step": 3, "action": "Save changes" }
+        ],
+        "expectedResult": [
+          "Profile fields update successfully",
+          "Success message appears",
+          "Changes persist on reload"
+        ]
+      },
+      {
+        "id": "TC_SETTINGS_002",
+        "title": "Change password flow with validation",
+        "category": "Settings Tests",
+        "preconditions": [
+          "User is on change password form"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Enter current password incorrectly" },
+          { "step": 2, "action": "Enter new password and confirm" },
+          { "step": 3, "action": "Submit the form" }
+        ],
+        "expectedResult": [
+          "Error message about incorrect current password",
+          "Password is not changed"
+        ]
+      },
+      {
+        "id": "TC_ERROR_001",
+        "title": "Unauthorized page access redirects to login",
+        "category": "Error Handling",
+        "preconditions": [
+          "User is logged in as a basic user (not admin)"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Attempt to navigate directly to an admin-only URL" }
+        ],
+        "expectedResult": [
+          "User is redirected to either dashboard or login page with error message",
+          "Access denied message displayed"
+        ]
+      },
+      {
+        "id": "TC_EDGE_001",
+        "title": "Enter special characters in text fields",
+        "category": "Edge Cases",
+        "preconditions": [
+          "User is editing any free-text field"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Type <script>alert('x')</script> or emojis" },
+          { "step": 2, "action": "Submit the form if applicable" }
+        ],
+        "expectedResult": [
+          "Application sanitizes input or rejects it",
+          "No script execution occurs"
+        ]
+      },
+      {
+        "id": "TC_NOTIFICATION_001",
+        "title": "Success and error notifications appear consistently",
+        "category": "UI Behavior",
+        "preconditions": [
+          "User performs a create/update/delete action"
+        ],
+        "testSteps": [
+          { "step": 1, "action": "Perform an action that triggers a notification" }
+        ],
+        "expectedResult": [
+          "Notification banner/toast appears with correct message",
+          "It disappears after a reasonable duration or can be dismissed"
+        ]
+      }
+    ]
+  }
+}
