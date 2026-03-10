@@ -1,0 +1,18 @@
+[   59339ms] [WARNING] %c%s%c background: #e6e6e6;background: light-dark(rgba(0,0,0,0.1), rgba(255,255,255,0.25));color: #000000;color: light-dark(#000000, #ffffff);border-radius: 2px  Server   Error: Route "/dishes/[id]/view" used `params.id`. `params` should be awaited before using its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at ViewDishPage (about://React/Server/C:%5CUsers%5Carkus%5CDocuments%5Chappy_testing%5C.next%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__eda8673f._.js?23:74:20)
+    at resolveErrorDev (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4265:48)
+    at getOutlinedModel (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:3871:28)
+    at parseModelString (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:3990:50)
+    at Object.<anonymous> (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4597:51)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:3568:30)
+    at getOutlinedModel (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:3825:17)
+    at parseModelString (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4044:50)
+    at Array.<anonymous> (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4597:51)
+    at JSON.parse (<anonymous>)
+    at initializeModelChunk (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:3568:30)
+    at resolveConsoleEntry (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4382:96)
+    at processFullStringRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4532:17)
+    at processFullBinaryRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4472:9)
+    at processBinaryChunk (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4581:98)
+    at progress (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4747:25) @ about://React/Server/C:%5CUsers%5Carkus%5CDocuments%5Chappy_testing%5C.next%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__eda8673f._.js?23:73

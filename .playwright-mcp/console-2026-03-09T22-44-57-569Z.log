@@ -1,0 +1,15 @@
+[  295581ms] TypeError: fetch failed
+    at DishesPage (about://React/Server/C:%5CUsers%5Carkus%5CDocuments%5Chappy_testing%5C.next%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__e1a75300._.js?32:76:17)
+    at resolveErrorDev (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4265:48)
+    at processFullStringRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4513:29)
+    at processFullBinaryRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4472:9)
+    at processBinaryChunk (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4581:98)
+    at progress (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4747:25)
+[  307318ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3001/dishes:0
+[  307551ms] TypeError: fetch failed
+    at DishesPage (about://React/Server/C:%5CUsers%5Carkus%5CDocuments%5Chappy_testing%5C.next%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__e1a75300._.js?16:76:17)
+    at resolveErrorDev (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4265:48)
+    at processFullStringRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4513:29)
+    at processFullBinaryRow (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4472:9)
+    at processBinaryChunk (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4581:98)
+    at progress (http://localhost:3001/_next/static/chunks/node_modules_next_dist_compiled_5150ccfd._.js:4747:25)
