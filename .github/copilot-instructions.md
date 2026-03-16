@@ -15,6 +15,7 @@ Use the following practices when creating or maintaining automated tests:
 - Ensure that tests are deterministic and do not rely on external factors that could cause flakiness.
 - Use descriptive names for test cases and include clear assertions to validate expected outcomes.
 - Do not modify existing tests unless the change is required for the feature being implemented.
+-Use the QA Agent instructions to generate Playwright tests
 
 ## Stability Guidelines
 - Always wait for elements to be visible or interactable before performing actions.

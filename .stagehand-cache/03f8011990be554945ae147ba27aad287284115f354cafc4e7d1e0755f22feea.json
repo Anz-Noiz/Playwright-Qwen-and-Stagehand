@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "instruction": "Type 'AI Test Dish' in the name field",
+  "url": "http://localhost:3001/dishes/new",
+  "variableKeys": [],
+  "actions": [
+    {
+      "selector": "xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[1]",
+      "description": "textbox with current value Ej: Ensalada de quinoa",
+      "method": "type",
+      "arguments": [
+        "AI Test Dish"
+      ]
+    }
+  ],
+  "actionDescription": "textbox with current value Ej: Ensalada de quinoa",
+  "message": "Action [type] performed successfully on selector: xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[1]/div[1]/input[1]"
+}

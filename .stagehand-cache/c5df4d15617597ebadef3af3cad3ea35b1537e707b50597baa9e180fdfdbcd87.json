@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "instruction": "Type 'Edited by AI' in the name field",
+  "url": "http://localhost:3001/dishes/2",
+  "variableKeys": [],
+  "actions": [
+    {
+      "selector": "xpath=/html[1]/body[1]/main[1]/div[1]/div[1]/form[1]/div[1]/div[1]/input[1]",
+      "description": "Nombre del platillo",
+      "method": "type",
+      "arguments": [
+        "Edited by AI"
+      ]
+    }
+  ],
+  "actionDescription": "Nombre del platillo",
+  "message": "Action [type] performed successfully on selector: xpath=/html[1]/body[1]/main[1]/div[1]/div[1]/form[1]/div[1]/div[1]/input[1]"
+}

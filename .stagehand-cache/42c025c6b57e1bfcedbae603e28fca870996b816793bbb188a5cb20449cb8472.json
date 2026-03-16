@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "instruction": "Type 'https://example.com/image.jpg' in the image URL field",
+  "url": "http://localhost:3001/dishes/new",
+  "variableKeys": [],
+  "actions": [
+    {
+      "selector": "xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[2]/div[3]/input[1]",
+      "description": "textbox: https://...",
+      "method": "type",
+      "arguments": [
+        "https://example.com/image.jpg"
+      ]
+    }
+  ],
+  "actionDescription": "textbox: https://...",
+  "message": "Action [type] performed successfully on selector: xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[2]/div[3]/input[1]"
+}

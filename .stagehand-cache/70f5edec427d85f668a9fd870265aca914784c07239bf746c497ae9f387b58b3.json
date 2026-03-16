@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "instruction": "Type 'nutriapp123' in the password field",
+  "url": "http://localhost:3001/login",
+  "variableKeys": [],
+  "actions": [
+    {
+      "selector": "xpath=/html[1]/body[1]/main[1]/div[1]/div[1]/form[1]/div[2]/input[1]",
+      "description": "textbox: Tu contraseña",
+      "method": "type",
+      "arguments": [
+        "nutriapp123"
+      ]
+    }
+  ],
+  "actionDescription": "textbox: Tu contraseña",
+  "message": "Action [type] performed successfully on selector: xpath=/html[1]/body[1]/main[1]/div[1]/div[1]/form[1]/div[2]/input[1]"
+}

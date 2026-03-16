@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "instruction": "Click 'Guardar' or 'Save'",
+  "url": "http://localhost:3001/dishes/new",
+  "variableKeys": [],
+  "actions": [
+    {
+      "selector": "xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[4]/button[1]",
+      "description": "Guardar button",
+      "method": "click",
+      "arguments": []
+    }
+  ],
+  "actionDescription": "Guardar button",
+  "message": "Action [click] performed successfully on selector: xpath=/html[1]/body[1]/main[1]/div[1]/form[1]/div[4]/button[1]"
+}

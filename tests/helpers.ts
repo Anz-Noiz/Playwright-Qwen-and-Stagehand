@@ -16,18 +16,14 @@ async function getStagehandCtor() {
 export async function createStagehand(): Promise<any> {
   const Stagehand = await getStagehandCtor();
 
-  const ollamaUrl = process.env.OLLAMA_API_URL || "http://localhost:11434";
-
   const stagehand = new Stagehand({
     env: "LOCAL",
 
-    // 👇 USANDO QWEN CON OLLAMA
-    model: "ollama/qwen2.5",
-
-    ollamaServerUrl: ollamaUrl,
+    // Usando Gemini 2.5 Flash (Local LLM via Google API key config)
+    model: "google/gemini-2.5-flash",
 
     headless: true,
-    verbose: 1
+    verbose: 1,
   });
 
   const initPromise = stagehand.init();
