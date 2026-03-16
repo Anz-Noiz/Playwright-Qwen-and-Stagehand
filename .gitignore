@@ -9,3 +9,7 @@ node_modules/
 
 # environment variables
 .env
+# Cache and test resultsS
+.stagehand-cache
+playwright-report
+test-results
