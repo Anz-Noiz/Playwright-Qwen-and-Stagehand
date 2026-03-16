@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Task Manager</h1>
+    <p class="subtitle">Add, delete, and complete tasks with a responsive and accessible UI.</p>
+  </header>
+
+  <main class="app-main" id="app">
+    <section aria-labelledby="task-form-heading" class="task-form">
+      <h2 id="task-form-heading">Add a new task</h2>
+      <form id="addTaskForm">
+        <div class="form-row">
+          <label for="newTaskInput">Task description</label>
+          <input
+            id="newTaskInput"
+            name="task"
+            type="text"
+            placeholder="e.g., Buy groceries"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="prioritySelect">Priority</label>
+          <select id="prioritySelect" name="priority">
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-row form-actions">
+          <button type="submit" class="btn primary">Add task</button>
+          <button type="reset" class="btn secondary">Clear</button>
+        </div>
+      </form>
+
+      <div class="status" role="status" aria-live="polite" id="formStatus" hidden></div>
+    </section>
+
+    <section aria-labelledby="tasks-heading" class="task-list">
+      <h2 id="tasks-heading">My tasks</h2>
+
+      <div class="filter-bar" role="group" aria-label="Task filters">
+        <button type="button" class="btn filter active" data-filter="all">All</button>
+        <button type="button" class="btn filter" data-filter="pending">Pending</button>
+        <button type="button" class="btn filter" data-filter="completed">Completed</button>
+      </div>
+
+      <p class="task-count" id="taskCount">No tasks yet.</p>
+      <ul id="tasks" class="tasks" aria-live="polite"></ul>
+      <div class="empty-state" id="emptyState">
+        <p>You don’t have any tasks. Add one to get started.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Task manager created with semantic HTML &amp; accessible patterns.</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
